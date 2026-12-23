@@ -8,6 +8,9 @@ import {heelInsertion} from '../../src/extremities/leg-cover.js'
 import {bindLegAtlas} from '../../src/extremities/leg-atlas.js'
 import {calfLayers,enclosedVolume} from '../../src/extremities/calf-layers.js'
 import {calfSurface} from '../../src/extremities/calf-surface.js'
+import {balanceTick,startBalance} from '../../src/dynamics/muscle-drive.js'
+import {fibreDrive} from '../../src/motion/balance-pose.js'
+import {skeleton} from '../dynamics/balance-fixture.mjs'
 import {achillesSurface} from '../../src/extremities/calf-achilles.js'
 import {calfStep} from '../../src/extremities/lower-leg-motion.js'
 import {calfMechanics} from '../../src/dynamics/calf-mechanics.js'
@@ -44,6 +47,22 @@ function fixture(){
   }
   return {body,rest,frame}
 }
+
+test('Balance drives both calves at full response without a playback inertia history',()=>{
+  const {body,rest}=fixture()
+  const digits={left:{calfResponse:100},right:{calfResponse:100}}
+  for(const mode of ['stand','raise','walk','run']){
+    const s=startBalance(skeleton(),{mode})
+    for(const tick of [0,1]){
+      if(tick)balanceTick(s)
+      const f=structuredClone(rest)
+      const muscleDrive=(i,pose)=>fibreDrive(pose,s.motors[i].fibres)
+      applyLowerLeg(body,rest,f,digits,[1,1],null,{muscleDrive})
+      assert.ok(f.positions.every(Number.isFinite))
+      assert.notDeepEqual(f.positions,rest.positions)
+    }
+  }
+})
 
 test('a force-driven probe loads both mirrored calves without crossing the skin or modifying a pose',()=>{
   const {body,rest}=fixture()

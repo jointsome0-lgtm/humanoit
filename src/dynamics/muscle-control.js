@@ -67,7 +67,7 @@ function still(b,s,h){
   const {com:c,velocity:v,q,fit,total}=b
   const {task,stage,g}=s
   const {feet}=task
-  const toe=fit.sides[0].toe
+  const {toe,distal}=fit.sides[0]
   const x=s.centerX,z=s.centerZ
   // Roll onto the ball before rising. On descent, unwind the pitch
   // sooner than the forward lean, keeping the load on the metatarsals
@@ -75,17 +75,18 @@ function still(b,s,h){
   const rising=stage==='rise',lowering=stage==='lower'
   const up=rising?smooth(s.elapsed/.24):stage==='hold'?1:0
   const down=smooth(s.elapsed/.36)
-  // Build forward lean progressively instead of asking for a step
-  // change of pressure while both feet are still flat.
-  const target=toe+.027
-  const shift=.047+smooth((s.elapsed+h)/.24)*(target-.047)
-  const aim=stage==='idle'?.047:stage==='shift'?shift:target-(lowering?.092*smooth(s.elapsed/.55):0)
+  // Transfer load gradually, even on a short foot. Leave at least
+  // half the fitted ball-to-toe lever for balance corrections at the top.
+  const target=toe+Math.min(.027,.45*(distal-toe))
+  const shift=.047+smooth((s.elapsed+h)/.45)*(target-.047)
+  const descent=target-(target-.5*toe)*smooth(s.elapsed/.55)
+  const aim=stage==='idle'?.047:stage==='shift'?shift:lowering?descent:target
   const pitch=lowering?s.angle*(1-down)+.005*down:.36*up
   const mean=(feet[0].pitch+feet[1].pitch)*.5
   const desiredTilt=g.tilt+1.5*(c[2]-z-.047)
   posture(b,s,desiredTilt)
   s.elapsed+=h
-  if(stage==='shift'&&c[2]-z>toe-.015&&Math.abs(v[2])<.08){s.stage='rise';s.elapsed=0}
+  if(stage==='shift'&&c[2]-z>toe-.008&&Math.abs(v[2])<.08){s.stage='rise';s.elapsed=0}
   if(stage==='rise'&&mean>.31){s.stage='hold';s.elapsed=0}
   if(stage==='hold'&&s.elapsed>.80){s.stage='lower';s.elapsed=0;s.angle=mean}
   if(lowering&&mean<.006&&c[2]-z<toe-.021)s.stage='idle'
@@ -326,7 +327,11 @@ function running(b,s,h){
   // c already includes the payload. Solve the mass-weighted average
   // for c.y minus the unladen body's centre, not a fraction of it.
   const shift=(b.payload.p[1]-c[1])*b.cargo.kg/b.mass
-  const apex=.977+1.21*(fit.leg-.811)+shift
+  // On the first observation, measure the unladen centre relative to
+  // the hips. Leave 3% leg travel rather than inferring torso height
+  // from leg length. Only the payload offset changes on later steps.
+  s.apex??=.97*fit.leg+fit.sides[0].sole+c[1]-q[1]-shift
+  const apex=s.apex+shift
   const phase=clamp(now/contact,0,1)
   const load=(g.period*gravity/contact)*Math.PI*.5*Math.sin(Math.PI*phase)
   const vy=(g.period*gravity*.5)*(1-Math.cos(Math.PI*phase))-gravity*(now+.5*(g.period-contact))

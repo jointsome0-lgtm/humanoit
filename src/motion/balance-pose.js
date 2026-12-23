@@ -40,9 +40,10 @@ export function balancePose(body,model,settings){
 // Only the display uses these bounded blends. Do not drive the forward
 // motors with new torque estimates inferred from an already solved pose.
 const unit=x=>Math.max(0,Math.min(1,x))
-function fibreDrive(pose,fibres){
+export function fibreDrive(pose,fibres){
   const [inner,outer,deep,front]=fibres
-  const drive={...pose}
+  // Balance supplies muscle activity but no transverse inertia history.
+  const drive={out:0,front:0,...pose}
   function effort(f,cue,range){
     const tension=unit(f.strain/.02),active=Math.sqrt(f.activation)
     const contraction=unit((1-f.ratio)/range)

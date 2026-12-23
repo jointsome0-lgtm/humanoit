@@ -14,6 +14,8 @@ This is an isolated experiment with a free base, not a pose generator for saved 
 
 At the start of a run, the controller estimates the knee moment needed for the planned support pulse. It uses the initial bend and the nominal extensor capacity of the limiting leg, not a body-mass cutoff. When needed it spreads the same target impulse over up to 235.2 ms instead of 224 ms. This leaves room for swing without making a heavier body stronger. A carried load also shifts the height goal by the difference between the combined and unladen centres of mass.
 
+The run height target uses the initial unladen centre of mass relative to the hips, not a fixed ratio of trunk to leg length. Heel raise transfers weight towards the ball before lifting and leaves room on the fitted forefoot for balance corrections. These are controller targets, not constraints on the body.
+
 During the last 55 mm of approach, a rapidly descending heel on a nearly extended leg recruits hip and knee flexors together. This lets the knee bend without pulling the foot as far back. The response fades as support takes over. Actual contact timing still comes from the pads, and the runner can still fall.
 
 The synthetic tests reproduce a trajectory by replaying only the excitation vectors in a fresh plant, with the same initial conditions and impulse. Run `node --test tests/dynamics/muscle-drive.test.mjs` without local assets.

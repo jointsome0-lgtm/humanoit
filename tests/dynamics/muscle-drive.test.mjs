@@ -129,8 +129,8 @@ test('loaded walking transfers support, running has true flight, heels lower aft
   }
 })
 
-function checkRunner(scale,mass,carriedMass){
-  const rig=skeleton(scale)
+function checkRunner(scale,mass,carriedMass,proportions){
+  const rig=skeleton(scale,proportions)
   const s=startBalance(rig,{mode:'run',mass,carriedMass})
   const reference=startBalance(rig,{mode:'run',mass:70})
   const limits=x=>x.body.muscles.map(m=>m.max)
@@ -157,6 +157,24 @@ test('a heavier runner keeps alternating support without increasing muscle capac
 
 test('a shorter runner keeps alternating support with a load high on the trunk',()=>{
   checkRunner(.9,80,20)
+})
+
+test('shortening only the trunk preserves alternating support and flight',()=>{
+  checkRunner(1,70,0,{trunk:.8})
+})
+
+test('a short forefoot supports a full heel raise and a return without stepping out',()=>{
+  const s=startBalance(skeleton(1,{foot:.8}),{mode:'raise'})
+  let held=0
+  for(let i=0;i<960;i++){
+    balanceTick(s)
+    assert.ifError(s.failed)
+    if(s.lift.stage==='hold'&&s.figure.legs.every(l=>l.heel>.04)&&s.support.feet.every(f=>f.force[1]>100))held++
+  }
+  assert.ok(held>45)
+  assert.equal(s.steps,0)
+  assert.equal(s.lift.stage,'idle')
+  assert.ok(s.figure.legs.every(l=>Math.abs(l.heel)<.004))
 })
 
 test('cutting only leg excitations allows contraction to decay and loses height; shoulders remain live',()=>{
