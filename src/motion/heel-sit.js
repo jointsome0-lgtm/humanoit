@@ -1,6 +1,7 @@
 import {Euler,Quaternion,Vector3} from 'three'
 import {calfStiffness} from '../extremities/foot-response.js'
 import {bindKneel} from '../dynamics/kneel-contact.js'
+import {bindInstep} from '../dynamics/kneel-instep.js'
 import {applyLowerLeg,lowerLeg} from '../extremities/lower-leg.js'
 import {ankleBridge} from '../extremities/ankle-bridge.js'
 import {seatedCrease} from '../extremities/knee-fold.js'
@@ -45,7 +46,9 @@ export function heelSitSolver(body,model,s,rig,clip={}){
   const legs=['l','r'].map(tag=>legChain(body,model.rest,tag))
   const contacts=['l','r'].map(tag=>bindKneel(body,model.rest,tag))
   const crease=seatedCrease(body)
-  const ankles=[0,1].map(i=>ankleBridge(lowerLeg(body,model.rest,i),model.rest))
+  const shins=[0,1].map(i=>lowerLeg(body,model.rest,i))
+  const ankles=shins.map(leg=>ankleBridge(leg,model.rest))
+  const insteps=shins.map((leg,i)=>bindInstep(model.rest,leg,body.triangles,i?'right':'left'))
   // The top of the foot faces the floor. Do not report plantar pressure
   // to the standing leg solver or to the preview recorder.
   const footPressure=new Float32Array(body.anchor.length/3)
@@ -110,6 +113,7 @@ export function heelSitSolver(body,model,s,rig,clip={}){
     const patches=contacts.map((contact,i)=>contact(frame,compliance,true,braced,stiffness[i]))
     const calf=patches[0].calf+patches[1].calf,heel=patches[0].heel+patches[1].heel
     Object.assign(frame.kneel,{calf,heel,remaining:Math.max(0,weight-calf-heel)})
+    for(let i=0;i<insteps.length;i++)insteps[i]?.(frame,patches[i].heel)
     crease(frame)
   }
   return capture
