@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect x="0" y="0" width="1200.00" height="720" rx="3" fill="#f7fafc"/>
+<text x="48" y="58" font-family="DejaVu Sans" font-size="40" font-weight="700" text-anchor="start" fill="#132d42">Toe clearance · precise pair checks per pose</text>
+<text x="48" y="101" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#46637a">120 synthetic poses per row. Fewer checks, identical offsets.</text>
+<rect x="48" y="135" width="31.00" height="17" rx="3" fill="#a3b6cd"/>
+<text x="92" y="154" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="start" fill="#132d42">Before</text>
+<rect x="227" y="135" width="31.00" height="17" rx="3" fill="#067b74"/>
+<text x="271" y="154" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="start" fill="#132d42">After</text>
+<text x="890" y="154" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="middle" fill="#132d42">Before → After</text>
+<text x="1150" y="154" font-family="DejaVu Sans" font-size="23" font-weight="700" text-anchor="end" fill="#132d42">Skipped</text>
+<text x="48" y="216" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#132d42">Spread</text>
+<rect x="323" y="193" width="98.75" height="16" rx="3" fill="#a3b6cd"/>
+<rect x="323" y="214" width="10.30" height="16" rx="3" fill="#067b74"/>
+<text x="890" y="216" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle" fill="#132d42">9,216 → 961</text>
+<text x="1150" y="216" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="end" fill="#067b74">89.6%</text>
+<text x="48" y="288" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#132d42">Neutral</text>
+<rect x="323" y="265" width="98.75" height="16" rx="3" fill="#a3b6cd"/>
+<rect x="323" y="286" width="10.41" height="16" rx="3" fill="#067b74"/>
+<text x="890" y="288" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle" fill="#132d42">9,216 → 972</text>
+<text x="1150" y="288" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="end" fill="#067b74">89.5%</text>
+<text x="48" y="360" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#132d42">Gathered</text>
+<rect x="323" y="337" width="98.75" height="16" rx="3" fill="#a3b6cd"/>
+<rect x="323" y="358" width="10.09" height="16" rx="3" fill="#067b74"/>
+<text x="890" y="360" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle" fill="#132d42">9,216 → 942</text>
+<text x="1150" y="360" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="end" fill="#067b74">89.8%</text>
+<text x="48" y="432" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#132d42">Turned</text>
+<rect x="323" y="409" width="395.00" height="16" rx="3" fill="#a3b6cd"/>
+<rect x="323" y="430" width="98.06" height="16" rx="3" fill="#067b74"/>
+<text x="890" y="432" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle" fill="#132d42">36,864 → 9,152</text>
+<text x="1150" y="432" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="end" fill="#067b74">75.2%</text>
+<text x="48" y="504" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#132d42">Turned + gathered</text>
+<rect x="323" y="481" width="395.00" height="16" rx="3" fill="#a3b6cd"/>
+<rect x="323" y="502" width="96.82" height="16" rx="3" fill="#067b74"/>
+<text x="890" y="504" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle" fill="#132d42">36,864 → 9,036</text>
+<text x="1150" y="504" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="end" fill="#067b74">75.5%</text>
+<text x="48" y="576" font-family="DejaVu Sans" font-size="25" font-weight="400" text-anchor="start" fill="#132d42">Overlapping</text>
+<rect x="323" y="553" width="395.00" height="16" rx="3" fill="#a3b6cd"/>
+<rect x="323" y="574" width="96.22" height="16" rx="3" fill="#067b74"/>
+<text x="890" y="576" font-family="DejaVu Sans" font-size="24" font-weight="400" text-anchor="middle" fill="#132d42">36,864 → 8,980</text>
+<text x="1150" y="576" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="end" fill="#067b74">75.6%</text>
+<rect x="48" y="617" width="1104.00" height="2" rx="3" fill="#d3dfe9"/>
+<text x="48" y="660" font-family="DejaVu Sans" font-size="26" font-weight="700" text-anchor="start" fill="#132d42">All four gaps, gather terms and five offsets matched in 5,828 cases.</text>
+<text x="48" y="696" font-family="DejaVu Sans" font-size="23" font-weight="400" text-anchor="start" fill="#46637a">Counts are rounded averages, not an estimate of whole-frame speedup.</text>
+</svg>
