@@ -447,6 +447,14 @@ test('ordinary playback resolves the support arm, individual fibres and pressure
   assert.ok(push.drive.anterior<follow.drive.anterior&&follow.drive.anterior<snap.drive.anterior)
   const release=sample(1,1,{},false,rear)
   assert.ok(push.drive.anterior<release.drive.anterior&&release.drive.anterior<rear.drive.anterior)
+  // The crest and gutters take up tension together, without
+  // filtering the solved force or delaying inertia-off playback.
+  const instant=sample(1,1,{inertia:0},false,rear)
+  assert.deepEqual(release.muscle,instant.muscle)
+  for(const key of ['achilles','taut']){
+    assert.ok(snap.drive[key]<follow.drive[key]&&follow.drive[key]<push.drive[key])
+    assert.ok(rear.drive[key]<release.drive[key]&&release.drive[key]<instant.drive[key])
+  }
   const settings={weight:150,gravity:80}
   const raw=sample(1,1,settings),solved=sample(1,1.2,settings,true)
   assert.ok(Math.abs(raw.force-solved.force)<1e-8)

@@ -88,7 +88,15 @@ function sway(next,last,space,basis,settings,stiffness){
   // The inverse can saturate the anterior cue in one step.
   // Let its superficial contour settle on the tissue's decay time;
   // leave pose activation, force and bulk mechanics untouched.
-  if(dt&&gain)drive.anterior=approach(last.drive.anterior,drive.anterior,dt,gain/damping)
+  if(dt&&gain){
+    drive.anterior=approach(last.drive.anterior,drive.anterior,dt,gain/damping)
+    // The exposed cord and its gutters must take up a load together.
+    // Use a shorter time than the muscle cover to retain toe-off. Only
+    // lag the visible relief; sway uses the raw tension above.
+    const follow=.6*gain/damping
+    drive.achilles=approach(last.drive.achilles,drive.achilles,dt,follow)
+    drive.taut=approach(last.drive.taut,drive.taut,dt,follow)
+  }
   for(const key of ['out','front']){
     const axis=space[key]
     const a=axis.x*accel[0]+axis.y*accel[1]+axis.z*accel[2]+gravity*(axis.y-basis[key].y)
