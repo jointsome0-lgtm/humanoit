@@ -1,0 +1,56 @@
+v24.9.0 vertices 5500 order AB iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[165.678,167.518,167.664,165.666,167.53,169.406,165.676,167.672],[113.54,111.69,111.64,113.524,111.69,113.664,112.606,112.556]]
+medians 167.52 112.58 reduction % 32.8
+seatedCrease us/call [[199.968,199.978,201.978,201.962,197.966,201.978,199.964,199.97],[131.984,139.986,139.986,131.986,131.984,131.988,133.972,131.974]]
+medians 199.97 131.99 reduction % 34.0
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order BA iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[163.692,163.712,167.52,165.638,163.698,163.558,169.504,165.626],[111.53,111.512,109.696,111.682,109.552,111.688,109.708,111.54]]
+medians 164.67 111.52 reduction % 32.3
+seatedCrease us/call [[199.978,199.97,205.978,199.964,201.964,201.972,201.964,199.97],[131.984,133.976,131.988,131.97,131.984,137.982,129.988,131.986]]
+medians 200.97 131.99 reduction % 34.3
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order AB iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[163.676,170.466,167.506,165.508,165.648,163.656,177.488,161.498],[113.67,114.412,115.672,113.67,113.674,115.49,111.672,115.65]]
+medians 165.58 114.04 reduction % 31.1
+seatedCrease us/call [[197.98,197.98,197.978,195.98,197.978,197.972,205.98,197.98],[135.986,133.986,133.986,135.986,163.982,133.986,135.984,137.986]]
+medians 197.98 135.99 reduction % 31.3
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order BA iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[189.652,192.524,189.658,189.518,187.62,187.674,187.524,185.674],[135.526,136.336,133.668,133.636,137.514,135.528,131.684,131.69]]
+medians 188.60 134.60 reduction % 28.6
+seatedCrease us/call [[229.968,227.976,223.976,225.964,225.976,227.978,219.978,223.974],[133.986,139.986,139.984,139.986,137.986,137.984,133.978,137.988]]
+medians 225.97 137.99 reduction % 38.9
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order AB iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[175.672,178.376,175.654,175.672,177.522,173.536,175.672,177.666],[111.544,112.536,115.686,121.52,125.622,111.692,111.544,111.682]]
+medians 175.67 112.11 reduction % 36.2
+seatedCrease us/call [[217.976,223.976,219.968,217.978,219.978,217.978,217.976,217.978],[135.986,133.986,133.988,135.984,133.984,135.986,133.986,135.986]]
+medians 217.98 134.99 reduction % 38.1
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order BA iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[167.644,170.37,169.676,167.694,169.52,167.664,167.666,169.672],[121.67,122.51,121.532,123.518,121.654,123.66,123.49,121.52]]
+medians 168.61 122.09 reduction % 27.6
+seatedCrease us/call [[197.98,199.978,199.98,197.978,209.978,367.952,349.962,201.98],[161.984,161.984,161.982,163.982,161.976,297.968,285.954,163.974]]
+medians 200.98 162.98 reduction % 18.9
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order AB iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[161.51,162.494,161.636,161.528,163.66,161.668,161.662,163.496],[113.694,114.342,115.526,113.678,111.666,115.504,115.518,111.676]]
+medians 161.67 114.02 reduction % 29.5
+seatedCrease us/call [[199.978,199.978,199.978,199.98,197.978,201.978,199.98,203.982],[135.988,135.978,137.986,135.986,133.986,135.978,137.986,135.984]]
+medians 199.98 135.99 reduction % 32.0
+Float64Array 144 cases: byte-identical positions and deltas
+v24.9.0 vertices 5500 order BA iterations 500
+Float32Array 144 cases: byte-identical positions and deltas
+kneeFold x2 us/call [[183.022,182.806,177.664,177.652,177.49,175.668,175.666,179.456],[117.68,126.424,115.518,113.52,115.678,111.652,115.542,115.652]]
+medians 177.66 115.60 reduction % 34.9
+seatedCrease us/call [[235.974,235.978,235.976,233.974,231.976,231.966,235.976,235.974],[169.976,169.98,169.982,167.982,161.984,163.986,165.98,169.984]]
+medians 235.97 168.98 reduction % 28.4
+Float64Array 144 cases: byte-identical positions and deltas
