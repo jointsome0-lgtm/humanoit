@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 682" width="1100" height="682" role="img"><title>The fourth toe fold under compression</title><desc>Cross sections through two synthetic facing strips. The old fold is inverted even though the rigid walls still achieve the target. After the change the strips retain their order.</desc>
+<rect x="0.00" y="0.00" width="1100.00" height="682.00" fill="#f8fafb" rx="0"/>
+<text x="40.00" y="56.00" font-family="DejaVu Sans" font-weight="700" font-size="37" fill="#10283a" text-anchor="start">Fourth toe fold</text>
+<text x="1060.00" y="51.00" font-family="DejaVu Sans" font-weight="400" font-size="23" fill="#506477" text-anchor="end">Shape edit    /    −75% spacing</text>
+<text x="40.00" y="94.00" font-family="DejaVu Sans" font-weight="400" font-size="23" fill="#506477" text-anchor="start">The free gap closes from 2.0 to 0.5 mm. What happens closer to the root?</text>
+<rect x="36.00" y="130.00" width="502.00" height="346.00" fill="#ffffff" rx="14"/>
+<text x="61.00" y="171.00" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#10283a" text-anchor="start">Before</text>
+<text x="506.00" y="171.00" font-family="DejaVu Sans" font-weight="700" font-size="21" fill="#b84a22" text-anchor="end">Inverted</text>
+<line x1="62.00" y1="195.00" x2="511.00" y2="195.00" stroke="#d6e1e8" stroke-width="1"/>
+<line x1="74.00" y1="319.00" x2="134.00" y2="351.50" stroke="#205f9a" stroke-width="5"/>
+<line x1="134.00" y1="351.50" x2="194.00" y2="351.50" stroke="#205f9a" stroke-width="5"/>
+<line x1="194.00" y1="351.50" x2="274.00" y2="286.50" stroke="#205f9a" stroke-width="5"/>
+<line x1="274.00" y1="286.50" x2="374.00" y2="254.00" stroke="#205f9a" stroke-width="5"/>
+<line x1="374.00" y1="254.00" x2="494.00" y2="254.00" stroke="#205f9a" stroke-width="5"/>
+<circle cx="74.00" cy="319.00" r="5.2" fill="#205f9a"/>
+<circle cx="134.00" cy="351.50" r="5.2" fill="#205f9a"/>
+<circle cx="194.00" cy="351.50" r="5.2" fill="#205f9a"/>
+<circle cx="274.00" cy="286.50" r="5.2" fill="#205f9a"/>
+<circle cx="374.00" cy="254.00" r="5.2" fill="#205f9a"/>
+<circle cx="494.00" cy="254.00" r="5.2" fill="#205f9a"/>
+<line x1="74.00" y1="319.00" x2="134.00" y2="286.50" stroke="#ba4e21" stroke-width="5"/>
+<line x1="134.00" y1="286.50" x2="194.00" y2="286.50" stroke="#ba4e21" stroke-width="5"/>
+<line x1="194.00" y1="286.50" x2="274.00" y2="351.50" stroke="#ba4e21" stroke-width="5"/>
+<line x1="274.00" y1="351.50" x2="374.00" y2="384.00" stroke="#ba4e21" stroke-width="5"/>
+<line x1="374.00" y1="384.00" x2="494.00" y2="384.00" stroke="#ba4e21" stroke-width="5"/>
+<circle cx="74.00" cy="319.00" r="5.2" fill="#ba4e21"/>
+<circle cx="134.00" cy="286.50" r="5.2" fill="#ba4e21"/>
+<circle cx="194.00" cy="286.50" r="5.2" fill="#ba4e21"/>
+<circle cx="274.00" cy="351.50" r="5.2" fill="#ba4e21"/>
+<circle cx="374.00" cy="384.00" r="5.2" fill="#ba4e21"/>
+<circle cx="494.00" cy="384.00" r="5.2" fill="#ba4e21"/>
+<line x1="194.00" y1="215.00" x2="194.00" y2="269.00" stroke="#9cb2bd" stroke-width="1.5"/>
+<text x="194.00" y="237.00" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#b84a22" text-anchor="end">−0.25 mm</text>
+<line x1="62.00" y1="425.00" x2="511.00" y2="425.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="66.00" y="456.00" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#506477" text-anchor="start">Root</text>
+<text x="506.00" y="456.00" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#506477" text-anchor="end">Free flank</text>
+<rect x="560.00" y="130.00" width="502.00" height="346.00" fill="#ffffff" rx="14"/>
+<text x="585.00" y="171.00" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#10283a" text-anchor="start">After</text>
+<text x="1030.00" y="171.00" font-family="DejaVu Sans" font-weight="700" font-size="21" fill="#08796d" text-anchor="end">Separated</text>
+<line x1="586.00" y1="195.00" x2="1035.00" y2="195.00" stroke="#d6e1e8" stroke-width="1"/>
+<line x1="598.00" y1="319.00" x2="658.00" y2="293.04" stroke="#205f9a" stroke-width="5"/>
+<line x1="658.00" y1="293.04" x2="718.00" y2="293.09" stroke="#205f9a" stroke-width="5"/>
+<line x1="718.00" y1="293.09" x2="798.00" y2="229.34" stroke="#205f9a" stroke-width="5"/>
+<line x1="798.00" y1="229.34" x2="898.00" y2="254.00" stroke="#205f9a" stroke-width="5"/>
+<line x1="898.00" y1="254.00" x2="1018.00" y2="254.00" stroke="#205f9a" stroke-width="5"/>
+<circle cx="598.00" cy="319.00" r="5.2" fill="#205f9a"/>
+<circle cx="658.00" cy="293.04" r="5.2" fill="#205f9a"/>
+<circle cx="718.00" cy="293.09" r="5.2" fill="#205f9a"/>
+<circle cx="798.00" cy="229.34" r="5.2" fill="#205f9a"/>
+<circle cx="898.00" cy="254.00" r="5.2" fill="#205f9a"/>
+<circle cx="1018.00" cy="254.00" r="5.2" fill="#205f9a"/>
+<line x1="598.00" y1="319.00" x2="658.00" y2="344.96" stroke="#ba4e21" stroke-width="5"/>
+<line x1="658.00" y1="344.96" x2="718.00" y2="344.90" stroke="#ba4e21" stroke-width="5"/>
+<line x1="718.00" y1="344.90" x2="798.00" y2="408.66" stroke="#ba4e21" stroke-width="5"/>
+<line x1="798.00" y1="408.66" x2="898.00" y2="384.00" stroke="#ba4e21" stroke-width="5"/>
+<line x1="898.00" y1="384.00" x2="1018.00" y2="384.00" stroke="#ba4e21" stroke-width="5"/>
+<circle cx="598.00" cy="319.00" r="5.2" fill="#ba4e21"/>
+<circle cx="658.00" cy="344.96" r="5.2" fill="#ba4e21"/>
+<circle cx="718.00" cy="344.90" r="5.2" fill="#ba4e21"/>
+<circle cx="798.00" cy="408.66" r="5.2" fill="#ba4e21"/>
+<circle cx="898.00" cy="384.00" r="5.2" fill="#ba4e21"/>
+<circle cx="1018.00" cy="384.00" r="5.2" fill="#ba4e21"/>
+<line x1="718.00" y1="215.00" x2="718.00" y2="269.00" stroke="#9cb2bd" stroke-width="1.5"/>
+<text x="718.00" y="237.00" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#08796d" text-anchor="end">+0.20 mm</text>
+<line x1="586.00" y1="425.00" x2="1035.00" y2="425.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="590.00" y="456.00" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#506477" text-anchor="start">Root</text>
+<text x="1030.00" y="456.00" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#506477" text-anchor="end">Free flank</text>
+<line x1="43.00" y1="511.00" x2="81.00" y2="511.00" stroke="#205f9a" stroke-width="5"/>
+<text x="93.00" y="519.00" font-family="DejaVu Sans" font-weight="400" font-size="20" fill="#10283a" text-anchor="start">Toe IV</text>
+<line x1="194.00" y1="511.00" x2="232.00" y2="511.00" stroke="#ba4e21" stroke-width="5"/>
+<text x="244.00" y="519.00" font-family="DejaVu Sans" font-weight="400" font-size="20" fill="#10283a" text-anchor="start">Toe V</text>
+<text x="1056.00" y="519.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#506477" text-anchor="end">Generated strips  ·  side-to-side distance enlarged 13×</text>
+<line x1="43.00" y1="549.00" x2="1055.00" y2="549.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="42.00" y="591.00" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#10283a" text-anchor="start">Minimum signed gap</text>
+<text x="42.00" y="629.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#506477" text-anchor="start">at the shared fold</text>
+<text x="365.00" y="591.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#506477" text-anchor="start">65 : 35 weights</text>
+<text x="365.00" y="629.00" font-family="DejaVu Sans" font-weight="700" font-size="20" fill="#10283a" text-anchor="start">−0.25 to 0.20 mm</text>
+<text x="610.00" y="591.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#506477" text-anchor="start">82 : 18 weights</text>
+<text x="610.00" y="629.00" font-family="DejaVu Sans" font-weight="700" font-size="20" fill="#10283a" text-anchor="start">−0.76 to 0.20 mm</text>
+<text x="870.00" y="591.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#506477" text-anchor="start">Fullness only</text>
+<text x="870.00" y="629.00" font-family="DejaVu Sans" font-weight="700" font-size="20" fill="#10283a" text-anchor="start">−0.19 to 0.20 mm</text>
+</svg>
