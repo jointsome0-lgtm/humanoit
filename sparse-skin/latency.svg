@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 572" width="1040" height="572" role="img"><title>Skinning time per pass</title><desc>Median and range of eight synthetic measurements. Lower is better. Same input and exactly matching output buffers.</desc>
+<rect x="0.00" y="0.00" width="1040.00" height="572.00" fill="#f8fafb" rx="0"/>
+<text x="40.00" y="53.00" font-family="DejaVu Sans" font-weight="700" font-size="37" fill="#10283a" text-anchor="start">Sparse skinning</text>
+<text x="998.00" y="51.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#506477" text-anchor="end">Milliseconds per pass  ·  lower is better</text>
+<text x="40.00" y="92.00" font-family="DejaVu Sans" font-weight="400" font-size="23" fill="#506477" text-anchor="start">54,000 synthetic vertices  /  Node 24.9  /  identical output bytes</text>
+<rect x="40.00" y="124.00" width="23.00" height="18.00" fill="#879eb7" rx="3"/>
+<text x="74.00" y="141.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#10283a" text-anchor="start">Before</text>
+<rect x="196.00" y="124.00" width="23.00" height="18.00" fill="#08796d" rx="3"/>
+<text x="230.00" y="141.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#10283a" text-anchor="start">After</text>
+<line x1="368.00" y1="133.00" x2="413.00" y2="133.00" stroke="#10283a" stroke-width="2"/>
+<line x1="368.00" y1="127.00" x2="368.00" y2="139.00" stroke="#10283a" stroke-width="2"/>
+<line x1="413.00" y1="127.00" x2="413.00" y2="139.00" stroke="#10283a" stroke-width="2"/>
+<text x="426.00" y="141.00" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#10283a" text-anchor="start">Full range across 8 runs</text>
+<text x="997.00" y="141.00" font-family="DejaVu Sans" font-weight="700" font-size="21" fill="#506477" text-anchor="end">Median</text>
+<line x1="252.00" y1="178.00" x2="252.00" y2="436.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="252.00" y="463.00" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#506477" text-anchor="middle">0</text>
+<line x1="401.00" y1="178.00" x2="401.00" y2="436.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="401.00" y="463.00" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#506477" text-anchor="middle">0.5</text>
+<line x1="550.00" y1="178.00" x2="550.00" y2="436.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="550.00" y="463.00" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#506477" text-anchor="middle">1</text>
+<line x1="699.00" y1="178.00" x2="699.00" y2="436.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="699.00" y="463.00" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#506477" text-anchor="middle">1.5</text>
+<line x1="848.00" y1="178.00" x2="848.00" y2="436.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="848.00" y="463.00" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#506477" text-anchor="middle">2</text>
+<text x="40.00" y="238.00" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#10283a" text-anchor="start">Clustered</text>
+<rect x="252.00" y="194.00" width="529.40" height="30.00" fill="#879eb7" rx="3"/>
+<line x1="769.63" y1="209.00" x2="788.70" y2="209.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="769.63" y1="202.00" x2="769.63" y2="216.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="788.70" y1="202.00" x2="788.70" y2="216.00" stroke="#10283a" stroke-width="2.5"/>
+<text x="997.00" y="217.00" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#10283a" text-anchor="end">1.776 ms</text>
+<rect x="252.00" y="238.00" width="414.82" height="30.00" fill="#08796d" rx="3"/>
+<line x1="662.64" y1="253.00" x2="678.14" y2="253.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="662.64" y1="246.00" x2="662.64" y2="260.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="678.14" y1="246.00" x2="678.14" y2="260.00" stroke="#10283a" stroke-width="2.5"/>
+<text x="997.00" y="261.00" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#08796d" text-anchor="end">1.392 ms</text>
+<text x="40.00" y="381.00" font-family="DejaVu Sans" font-weight="700" font-size="25" fill="#10283a" text-anchor="start">Alternating</text>
+<rect x="252.00" y="337.00" width="521.65" height="30.00" fill="#879eb7" rx="3"/>
+<line x1="734.16" y1="352.00" x2="789.89" y2="352.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="734.16" y1="345.00" x2="734.16" y2="359.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="789.89" y1="345.00" x2="789.89" y2="359.00" stroke="#10283a" stroke-width="2.5"/>
+<text x="997.00" y="360.00" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#10283a" text-anchor="end">1.750 ms</text>
+<rect x="252.00" y="381.00" width="452.07" height="30.00" fill="#08796d" rx="3"/>
+<line x1="698.40" y1="396.00" x2="717.48" y2="396.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="698.40" y1="389.00" x2="698.40" y2="403.00" stroke="#10283a" stroke-width="2.5"/>
+<line x1="717.48" y1="389.00" x2="717.48" y2="403.00" stroke="#10283a" stroke-width="2.5"/>
+<text x="997.00" y="404.00" font-family="DejaVu Sans" font-weight="700" font-size="23" fill="#08796d" text-anchor="end">1.517 ms</text>
+<line x1="40.00" y1="488.00" x2="998.00" y2="488.00" stroke="#d6e1e8" stroke-width="1"/>
+<text x="40.00" y="521.00" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#506477" text-anchor="start">Single-joint rows in blocks of 256 or every other vertex. Other rows use 2–12 joints.</text>
+<text x="40.00" y="550.00" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#506477" text-anchor="start">Half the runs load the new code first. This is an isolated CPU test, not frame time.</text>
+</svg>
