@@ -189,7 +189,11 @@ export function motionPlayback(ctx){
     const index=solved?clamp(Math.round(time*analysis.fps),0,analysis.samples.length-1):0
     const at=solved?index/analysis.fps:ready.footsie?Math.round(time*ready.fps)/ready.fps:time
     const checkpoint=solved?analysis.before[index]:null
-    if(checkpoint)player.physics?.restore(checkpoint.cages)
+    if(checkpoint){
+      // Only captures solved the source legs. Other clips deferred them to Dynamics.
+      if(footMotion(ready))player.restore(checkpoint)
+      else player.physics?.restore(checkpoint.cages)
+    }
     const m=player.pose(at,!checkpoint&&!direction)
     const result=ctx.dynamics.active()||ctx.dynamics.hasGarments()?ctx.dynamics.update(m,at,!direction||rendered<0||time<rendered,checkpoint?.contact):m
     present(direction?{...result,hairPlayback:true}:result,fit)

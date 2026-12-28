@@ -1,4 +1,5 @@
 import {animateIdentity} from '../motion/frame.js'
+import {calfHistory} from '../extremities/lower-leg-motion.js'
 import {createDynamics} from './engine.js'
 import {captureFrame,packFrames} from './cache.js'
 
@@ -24,9 +25,9 @@ export async function bakeMotion(body,model,state,clip,{start=0,end=clip.length,
       if(!i&&tick%30===0)await progress?.(0,frames)
     }
     if(Math.abs(t*clip.fps-(tick-1))>1e-6){
-      const contact=dynamics.snapshot(),cages=player.physics?.snapshot()
+      const contact=dynamics.snapshot(),pose=player.snapshot()
       frame=evaluate(t)
-      dynamics.restore(contact);player.physics?.restore(cages)
+      dynamics.restore(contact);player.restore(pose)
     }
     blocks.push(captureFrame(frame))
     if(i%6===0)await progress?.(i+1,frames)
@@ -42,7 +43,11 @@ export async function solveContacts(body,model,state,clip,settings,tools,progres
   const dynamics=createDynamics(body,model),before=[],samples=[]
   for(let i=0;i<frames;i++){
     const time=i/fps
-    before.push({contact:dynamics.snapshot()??null,cages:player.physics?.snapshot()})
+    const {cages,calfMotion}=player.snapshot()
+    const checkpoint={contact:dynamics.snapshot()??null,cages}
+    // Never mark a reduced predecessor as a replayable frame.
+    if(calfMotion)checkpoint.calfMotion=calfMotion.map(calfHistory)
+    before.push(checkpoint)
     const source=player.forDynamics(time,i===0)
     const {loads,feet,touch}=dynamics.step(source,settings,tools,time).dynamics
     samples.push({loads,pads:feet.map(f=>f.padLoad),touch:touch.count})

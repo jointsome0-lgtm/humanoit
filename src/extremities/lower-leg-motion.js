@@ -153,3 +153,25 @@ export function loadedCalf(next,load,last,space,basis,settings,stiffness){
   sway(state,last,space,basis,settings,stiffness)
   return state
 }
+
+// A solved timeline only needs the inputs for the NEXT tick. Keep both
+// activation histories, rigid-link momentum and material integration state;
+// leave presentation, contact reports and same-time replay to full snapshots.
+export function calfHistory(state){
+  const {time,pitch,flexion,hip,ankle,load,impact,fall,brake,glide,speed,fullness,out,front,
+    poseDrive,drive,balance,muscle,volume}=state
+  const {gastro,soleus,anterior,lateral}=poseDrive
+  const {dt,knee,ankleAxis,shinAxis,distal,proximal}=balance
+  const link=({p,axis,v,angular})=>({p,axis,v,angular})
+  const fibres=muscle.fibres.map(({activation,fibre,belly})=>({
+    activation,fibre,belly:belly&&{confidence:belly.confidence}
+  }))
+  const {cover,...material}=volume??{}
+  return {time,pitch,flexion,hip,ankle,load,impact,fall,brake,glide,speed,fullness,out,front,
+    poseDrive:{gastro,soleus,anterior,lateral},
+    drive:{anterior:drive.anterior,longus:drive.longus,brevis:drive.brevis,out:drive.out,front:drive.front,
+      achilles:drive.achilles,taut:drive.taut},
+    balance:{time:balance.time,dt,ankle:balance.ankle,knee,ankleAxis,shinAxis,
+      distal:link(distal),proximal:link(proximal)},
+    muscle:{time:muscle.time,fibres},volume:volume&&material}
+}

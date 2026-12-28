@@ -47,6 +47,18 @@ export function animateIdentity(body,model,s,clip,{bodyTrack=true,faceTrack=true
   let frame,at,hasFace,faceTopology
   const relax=bodyMoves&&!capture&&!captureLocal&&airToes(body,model,s.digits)
   const physics=bodyMoves?softBodyMotion(body,model.rest):null
+  // Captures solve their legs here, before the dynamics step. Keep their
+  // immutable history separate from the last displayed, editable frame.
+  let calfMotion,calfTime
+  function snapshot(){
+    const cages=physics?.snapshot()
+    return calfMotion?{cages,calfMotion,calfTime}:{cages}
+  }
+  function restore(state){
+    physics?.restore(state.cages)
+    calfMotion=state.calfMotion
+    calfTime=state.calfTime
+  }
   // Only for callers that always run the body solver. A capture's own
   // contacts and the editor's retained pose must still see a complete leg.
   function forDynamics(time,seek=false){return samplePose(time,seek,true)}
@@ -75,9 +87,9 @@ export function animateIdentity(body,model,s,clip,{bodyTrack=true,faceTrack=true
       if(defer&&!capture&&!captureLocal&&!current.footsie&&!current.baked){
         current.pendingLegs=true
       }else{
-        const calfMotion=applyLowerLeg(body,model.rest,current,s.digits,result.footLoads,
-          result.footPressure,{time,previous:seek?null:frame?.calfMotion,replay:!seek&&time===at,settings:s.dynamics})
-        if(calfMotion)current.calfMotion=calfMotion
+        const legs=applyLowerLeg(body,model.rest,current,s.digits,result.footLoads,
+          result.footPressure,{time,previous:seek?null:calfMotion,replay:!seek&&time===calfTime,settings:s.dynamics})
+        if(legs)current.calfMotion=legs
         capture?.contact?.(current)
         current.kneeFold=finishKnees(body,model.rest,current,s.digits)
       }
@@ -96,6 +108,7 @@ export function animateIdentity(body,model,s,clip,{bodyTrack=true,faceTrack=true
       faceTopology=faceOnly?body.triangles:null
     }
     if(relax)current=relax(current,true)
+    calfMotion=current.calfMotion;calfTime=time
     at=time;frame=current
     return frame
   }
@@ -146,5 +159,5 @@ export function animateIdentity(body,model,s,clip,{bodyTrack=true,faceTrack=true
       project.head.expression={};project.head.rawExpression=raw
     }
   }
-  return {pose,forDynamics,apply,physics,get time(){return at},get model(){return frame},get channels(){return d}}
+  return {pose,forDynamics,apply,physics,snapshot,restore,get time(){return at},get model(){return frame},get channels(){return d}}
 }
