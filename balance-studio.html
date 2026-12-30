@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Humanoit · Balance</title>
+  <style>body{margin:0;background:#0b151e;color:#dce7f1;font:16px system-ui}</style>
+</head>
+<body>
+<div id="app">Opening balance lab…</div>
+<script type="module">
+  if(import.meta.env.DEV&&import.meta.env.VITE_HUMANOIT_BALANCE==='1'&&window.parent!==window){
+    window.balanceLabModule=import('./src/app/balance-lab/player.js')
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<header>
+  <div class="name"><span class="symbol" data-icon="Activity"></span>
+    <h1>Balance</h1><span class="test">Lab</span></div>
+  <div class="group" id="layers" role="group" aria-label="Model overlays">
+    <button data-layer="" aria-pressed="true">Model</button>
+    <button data-layer="angles" aria-pressed="false">Angles</button>
+    <button data-layer="muscles" aria-pressed="false">Muscles</button>
+    <button data-layer="support" aria-pressed="false">Support</button>
+    <button id="side" title="Switch legs" hidden>Right</button>
+  </div>
+  <span class="source">Humanoit <i></i> <span id="shape"></span></span>
+  <button id="close" title="Back to editor · Esc"><span class="long">Back to editor</span><span data-icon="X"></span></button>
+</header>
+<div class="layout">
+  <main>
+    <div id="viewer">
+      <div id="stage"></div>
+      <canvas id="layer" role="img" hidden></canvas>
+      <div id="switch" class="group">
+        <button data-track="0" aria-label="Show Before" aria-pressed="false">Before</button>
+        <button data-track="1" aria-label="Show After" aria-pressed="true">After</button>
+      </div>
+      <div id="cameras" class="group">
+        <button data-view="body" title="Reset view">Body</button>
+        <button data-view="side">Side</button>
+        <button data-view="feet">Feet</button>
+      </div>
+      <div class="event"><span id="phase"></span><small id="deck"></small></div>
+      <div id="contact" aria-label="Load on each foot as a fraction of body weight">
+        <div>L <span class="meter"><b id="l"></b></span><output id="lv"></output></div>
+        <div>R <span class="meter"><b id="r"></b></span><output id="rv"></output></div>
+      </div>
+      <div id="absent" hidden>Run stopped early <span></span></div>
+      <div id="busy" role="status"><div><strong>Simulating both versions</strong><progress max="1" value="0"></progress><span>Your character · one platform</span></div></div>
+    </div>
+    <div id="transport">
+      <div class="controls">
+        <button id="play" class="main" title="Play / pause · Space"></button>
+        <button id="event" title="Start 0.5 s before the first shift"><span data-icon="RotateCcw"></span><span id="jump">Go to shift</span></button>
+        <div class="clock"><output id="time">0.00</output><span> / 9.60 s</span></div>
+        <div class="space"></div>
+        <select id="focus" aria-label="Jump to an event in this run" title="Jump to event"></select>
+        <button class="square" id="prev" aria-label="Previous frame" title="Back · ←"><span data-icon="StepBack"></span></button>
+        <button class="square" id="next" aria-label="Next frame" title="Forward · →"><span data-icon="StepForward"></span></button>
+        <select id="rate" aria-label="Speed">
+          <option value=".125">⅛×</option><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option>
+        </select>
+      </div>
+      <div class="ylabel"><span>Force / weight · 8.3 ms</span><span id="scale"></span></div>
+      <div class="plots">
+        <div class="labels"><b>Before</b><b>After</b></div>
+        <div id="tape">
+          <svg id="curves" viewBox="0 0 1152 90" preserveAspectRatio="none" aria-label="Vertical force for both runs over time"></svg>
+          <div id="cursor"></div>
+          <input id="seek" type="range" min="1" max="1152" step="1" value="1" aria-label="Playback time for both runs">
+        </div>
+      </div>
+      <footer><span>0 s</span><span id="deck-key"><i></i> floor shift</span><span id="push-key" hidden><i></i> push</span><span id="perf"></span><span>9.6 s</span></footer>
+    </div>
+  </main>
+  <aside>
+    <section class="setup">
+      <h2>Compare</h2>
+      <select id="pair" aria-label="Versions to compare">
+        <option value="base">Two shifts · V18 → Clasp</option>
+        <option value="mixed">Shift + push · Clasp → Harbor</option>
+      </select>
+      <p id="choice"></p>
+      <label>Shift timing<select id="scenario"></select></label>
+      <div class="fields">
+        <label>Shift distance<select id="strength"></select></label>
+        <label>Body mass<select id="mass"></select></label>
+      </div>
+      <p id="description"></p>
+      <p class="instructions">Commands: lower the hips 10 cm at 2.05 s and stand up at 5.60 s.</p>
+    </section>
+    <details id="manual">
+      <summary>Push the torso <span id="impulse-mark"></span></summary>
+      <p>Pick a time on the chart. Both runs get the same push in the direction you choose.</p>
+      <div class="fields">
+        <label>Direction<select id="direction">
+          <option value="front">Forward</option><option value="back">Backward</option>
+          <option value="left">Left</option><option value="right">Right</option>
+        </select></label>
+        <label>Impulse<select id="strength-ns">
+          <option value="6">6 N·s</option><option value="12">12 N·s</option>
+          <option value="18" selected>18 N·s</option><option value="24">24 N·s</option>
+          <option value="36">36 N·s</option>
+        </select></label>
+      </div>
+      <div class="apply">
+        <button id="push" class="main">Push</button>
+        <button id="undo-push" hidden>Remove</button>
+      </div>
+      <p id="push-note">Each push lasts 0.133 s. Choose “No shift” to keep the platform still.</p>
+    </details>
+    <section id="comparison">
+      <div class="evidence"><span id="source-note"></span><span>Simulated</span></div>
+      <p id="record-note"></p>
+      <h2>This frame</h2>
+      <div class="line captions"><span></span><b>Before</b><b>After</b></div>
+      <div class="line"><span>Force / weight · 8.3 ms</span><b></b><b></b></div>
+      <div class="line"><span>Speed, m/s</span><b></b><b></b></div>
+      <div class="line"><span>Steps</span><b></b><b></b></div>
+      <div class="line"><span>Hip drop, cm</span><b></b><b></b></div>
+      <h2>Full run</h2>
+      <div class="line"><span>Peak / weight · 720 Hz</span><b></b><b></b></div>
+      <div class="line"><span>50 ms peak</span><b></b><b></b></div>
+      <div class="line"><span>End speed, m/s</span><b></b><b></b></div>
+      <div class="line"><span>Landings¹</span><b></b><b></b></div>
+      <div class="line"><span>Steps</span><b></b><b></b></div>
+      <p>A step counts when a foot lifts and lands at least 3 cm from where it started. Not every landing counts as a step.</p>
+    </section>
+    <details>
+      <summary>How to read the results</summary>
+      <p>Before and After compare two balance controllers, not the default animation. Both use the body mass you select and a friction coefficient of 0.7. The model uses your character’s skeletal proportions with a neutral appearance.</p>
+      <p>All values are simulated. Positive angles mean flexion at the hip and knee, or toes up at the ankle. The Muscles overlay shows activation in three muscle groups, not muscle outlines or EMG recordings.</p>
+      <p>In Support, the blue line shows the height of the center of mass. The arrow starts at the center of pressure and shows the ground reaction force (45 cm per body weight). Fᵧ is its vertical component.</p>
+      <p>A vertical force of 1 equals body weight. The chart shows the average for each 1/120 s frame. Peak force uses all 720 samples per second. The 50 ms peak is the highest rolling average over 50 ms.</p>
+      <p>Speed is how fast the center of mass moves. End speed is the maximum over the last 0.4 s. Hip drop is relative to hip height at the squat command. A negative value means the hips are higher. An early stop does not mean the body has settled.</p>
+      <p>For a step to count, foot load must fall below 1.5% of body weight and rise above 4%. The foot must clear the platform by at least 5 mm in two samples. Step distance is relative to the platform. ¹ The controller can count a brief touch as a landing even without a step.</p>
+      <p>The push acts on the torso between the hips and shoulders. The arrow shows force direction, not the path of motion. Force in newtons is the average for this frame. Allow 0.4 s after the push to check whether the body has settled.</p>
+      <p>Drag to rotate. Press A or B to switch versions, Space to play or pause, and ← or → to move one frame. Closing the lab leaves your project unchanged.</p>
+    </details>
+  </aside>
+</div>
