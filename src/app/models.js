@@ -1,4 +1,6 @@
 import {performanceSettings} from '../head/performance.js'
+import {seatContact,undoSeat} from '../dynamics/seat-contact.js'
+import {normals} from '../math/mesh.js'
 import {faceSettings} from '../head/catalog.js'
 export {faceSettings}
 import {activeDetail} from '../epic/breasts.js'
@@ -62,8 +64,14 @@ export function calculate(body,s,extra={}) {
     const offset=s.poseGround+(s.translations[s.engine==='epic'?'root':'body_world']?.[1]??0)
     const lift=m.restJoints[1]+offset-m.joints[1]
     if(lift>1e-7){
+      // The sofa scales with final hip height, not the root's translation.
+      if(m.seated&&m.seatUndo)undoSeat(m.positions,m.seatUndo)
       for(const a of [m.positions,m.joints])for(let i=1;i<a.length;i+=3)a[i]+=lift
       if(m.localTRS)m.localTRS[1]+=lift
+      if(m.seated){
+        m.seatUndo=seatContact(source,m)
+        normals(m.positions,source.triangles,m.normals)
+      }
     }
   }
   return m

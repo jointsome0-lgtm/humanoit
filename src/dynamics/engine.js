@@ -6,6 +6,7 @@ import {createPalmContact} from './palm.js'
 import {airToes} from './air-toes.js'
 import {bindSupportAudit} from './support-audit.js'
 import {createPressure} from './pressure.js'
+import {seatContact,undoSeat} from './seat-contact.js'
 import {bindSole,dynamicSoles,requireFootContact} from '../extremities/foot-contact.js'
 import {createPadContact} from './pad-contact.js'
 import {rollFingerPads} from './finger-roll.js'
@@ -337,7 +338,12 @@ export function createDynamics(body,model){
     }
     // Each output vertex reads only its own source coordinates, so p
     // doubles as temporary storage when removing an active calf response.
-    const inputPositions=source.pendingLegs?src:beforeLegIK(body,model.rest,source,model.digits,p)
+    let inputPositions=source.pendingLegs?src:beforeLegIK(body,model.rest,source,model.digits,p)
+    if(source.seated&&source.seatUndo){
+      if(inputPositions!==p)p.set(inputPositions)
+      undoSeat(p,source.seatUndo)
+      inputPositions=p
+    }
     if(source.pendingLegs)delete frame.pendingLegs
     // The loaded spread below needs the normal of the skin we are
     // actually transforming, not a response we have just removed.
@@ -437,6 +443,7 @@ export function createDynamics(body,model){
       {time,previous:continuous?history.calf:null,settings:s,solvedLoads:true})
     if(calf)frame.calfMotion=next.calf=calf
     frame.kneeFold=finishKnees(body,model.rest,frame,model.digits,loads,pressure)
+    if(frame.seated)frame.seatUndo=seatContact(body,frame,clamp(total*legSoftness),pressure)
     history=next
     normals(p,triangles,out.normals)
     const tissue=s.calfProbe&&calf?.find(c=>c?.volume?.cover.contact)?.volume.cover.contact

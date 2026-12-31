@@ -2,6 +2,7 @@ import {headCacheKey} from '../head/cache-key.js'
 import {namedTapes} from './tapes.js'
 import {headLandmarks,headRanges} from './head-landmarks.js'
 import {shapeContour} from './contour.js'
+import {seatContact} from '../dynamics/seat-contact.js'
 import {shapeProportions} from './proportions.js'
 import {displacement,poseTorso,shapeTorso} from './torso.js'
 import {updateHelpers} from './bind.js'
@@ -154,8 +155,9 @@ export async function loadEpic(options={}){
     const legs=seated?{...out,seated}:out
     applyLowerLeg(data,rest,legs,options.digits,out.footLoads)
     out.kneeFold=finishKnees(data,rest,legs,options.digits)
+    const seatUndo=seated?seatContact(data,out):undefined
     const n=normals(out.positions,data.triangles,normal)
-    return {...out,seated,digits:options.digits,head:rest.head,normals:n,restPositions:rest.positions,restBodyPositions:contourRest.positions,restJoints:rest.joints,restRotations:rest.rotations,
+    return {...out,seated,seatUndo,digits:options.digits,head:rest.head,normals:n,restPositions:rest.positions,restBodyPositions:contourRest.positions,restJoints:rest.joints,restRotations:rest.rotations,
       tapes:namedTapes(rest),shinDefinition:shinGain(options.detail),creatorValues:base.values,creatorSamples:base.samples,values:rest.values,samples:rest.samples,stature:rest.stature,raw:rest.raw,globals:rest.globals,rest}
   }
   if(options.native??(!options.bytes&&typeof window!=='undefined'))await enableReference()

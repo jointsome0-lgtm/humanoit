@@ -48,6 +48,7 @@ export function setPreviewTake(input,model,take){
   if(m.digits?.left?.relax||m.digits?.right?.relax)m.poseEuler=model.poseEuler
   if(model.plantarRest)m.plantarRest=model.plantarRest
   if(model.kneeFold)m.kneeFold=model.kneeFold
+  if(model.seated&&model.seatUndo)m.seatUndo=model.seatUndo
 }
 
 // Transfer only fitted data. In particular, don't clone the large shared

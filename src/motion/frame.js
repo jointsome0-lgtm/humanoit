@@ -7,6 +7,7 @@ import {footsieSolver} from './footsie-solver.js'
 import {footTestSolver} from './foot-tests.js'
 import {requireFootContact} from '../extremities/foot-contact.js'
 import {seatedSolver,seatedExpression} from './sitting.js'
+import {seatContact} from '../dynamics/seat-contact.js'
 import {softBodyMotion} from '../epic/soft-body.js'
 import {createPoser} from '../posing/index.js'
 import {normals} from '../math/mesh.js'
@@ -81,6 +82,7 @@ export function animateIdentity(body,model,s,clip,{bodyTrack=true,faceTrack=true
         capture?.contact?.(current)
         current.kneeFold=finishKnees(body,model.rest,current,s.digits)
       }
+      if(seated||model.seatUndo)current.seatUndo=seated&&!defer?seatContact(body,current):undefined
       if(keys.stance!=null)current.stance=keys.stance
       if(keys.pupil!=null)current.pupil=keys.pupil
     }else current=surface?{...model,...surface}:model

@@ -66,7 +66,9 @@ export async function streamSitting(input){
       lane.worker=null
     }
     active=true
-    self.postMessage({ready:true,streamed:true,seated:!take,footsie:!!feet,restored,count,fps,length:take?.length??sitting.length,layouts:header,coverage:coverage(),
+    // A face-only Take retains the editor pose. Footsie replaces it.
+    const seated=!take||input.template==='Take'&&!!input.model.seated
+    self.postMessage({ready:true,streamed:true,seated,footsie:!!feet,restored,count,fps,length:take?.length??sitting.length,layouts:header,coverage:coverage(),
       hairKey:input.groom?(rig?input.groom.lockKey:'strands'):undefined,
       stats:{device:'CPU',stream:true,cached:restored,...coverage()}})
   }
