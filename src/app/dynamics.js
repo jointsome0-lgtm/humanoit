@@ -7,6 +7,7 @@ import {supportDisc} from '../dynamics/support-plane.js'
 import {segments,nearestSegment} from '../dynamics/contact.js'
 import {hasContacts,contactSignature,legacyCuff,prepareContacts} from '../clothing/contact.js'
 import {button,div,h,span,attr,select,toggle,info,section} from './ui.js'
+import {openBalance} from './balance-lab/open.js'
 import './dynamics.css'
 
 export const isLab=tab=>tab==='Dynamics'||tab==='Animation'
@@ -357,6 +358,15 @@ export function dynamics(ctx){
     whole.append(top)
     const area=div('pad stack dyn-tools')
     if(ctx.sub==='Load'){
+      if(openBalance&&ctx.s.engine==='epic'){
+        top.append(button('Balance lab · experimental',()=>{
+          // A transient editor impulse must not freeze in a subsequent bake
+          // while the local lab owns the task.
+          cancelAnimationFrame(anim)
+          if(pulse){pulse=0;render()}
+          ctx.task('Balance lab…',()=>openBalance(ctx))
+        },'Activity','secondary fill','Compare two balance responses without editing this project'))
+      }
       area.append(h('h3','','Applied load'),...weightControls(),
         param('lateral','Right ← balance → left',-100,100),param('forward','Heel ← lean → toes',-100,100),param('gravity','Gravity'),
         button('Apply impulse',impulse,'Activity','secondary fill'),info('100% is resting load per foot in a balanced stance. The meters show estimated support.'))
