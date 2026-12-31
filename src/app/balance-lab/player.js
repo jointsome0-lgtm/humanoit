@@ -38,6 +38,16 @@ function localArrays(value,copies=new WeakMap()){
   }
   return result
 }
+// Independent of the squat command. A push before the end of the
+// settling window makes this reference unavailable, not zero.
+const stanceEnd=102
+function stanceHeight(t){
+  const last=stanceEnd,count=24
+  if(t.n<last||t.pulse?.at<last)return
+  let y=0
+  for(let k=last-count+1;k<=last;k++)y+=row(t,k)[col.hipY]
+  return y/count
+}
 export function startBalanceLab(input,close){
   const session=localArrays(input)
   const app=$('app')
@@ -47,7 +57,7 @@ export function startBalanceLab(input,close){
   const labels=[...document.querySelectorAll('#comparison .line:not(.captions)')].map(x=>[...x.querySelectorAll('b')])
   const speed=$('rate'),play=$('play'),seek=$('seek'),busy=$('busy')
   const toggle=[...app.querySelectorAll('button[data-track]')]
-  let worker,fit,view,takes,request,closed=false,track=1,raf=0,playing=false,desired=1,k=0,prevTime
+  let worker,fit,view,takes,stance,request,closed=false,track=1,raf=0,playing=false,desired=1,k=0,prevTime
   const mixedHash=location.hash==='#mixed'
   const initial=location.hash.slice(1)
   let layer=mixedHash?'support':['angles','muscles','support'].includes(initial)?initial:''
@@ -137,7 +147,14 @@ export function startBalanceLab(input,close){
     if(k===ticks&&push&&push.at+duration+48>ticks)return 'Too little time to assess'
     const hit=take.pulse?.samples[k-take.pulse.at-1]
     if(hit)return 'Push '+names[push.direction]+' · '+format(hit.meanN,0)+' N'
-    if(k===ticks)return take.ok?'Task complete':take.stable?'Stable, target missed':'Didn’t settle'
+    if(k===ticks){
+      if(!take.stable)return 'Didn’t settle'
+      if(!take.ok)return 'Stable, target missed'
+      if(stance[track]==null)return 'Task complete'
+      const drop=stance[track]-r[col.hipY]
+      if(Math.abs(drop)>.015)return drop>0?'Task met · lower stance':'Task met · higher stance'
+      return 'Task complete'
+    }
     const {at,lag}=cases[request.scenario]
     if(request.mm){
       if(k>at+lag&&k<=at+lag+30)return 'Second shift'
@@ -150,11 +167,12 @@ export function startBalanceLab(input,close){
     const shift=r[col.depth]-from[col.depth]
     if(Math.abs(shift)>3)return shift>0?'Hips lowering':'Hips rising'
     if(k<=up)return Math.abs(r[col.depth]-100)<=15?'Holding squat depth':'Target: 10 cm squat'
-    return Math.abs(r[col.depth])<=15?'Back at start height':'Target: stand up'
+    return Math.abs(r[col.depth])<=15?'Back at cue height':'Target: stand up'
   }
-  function data(t,r){
+  function data(t,r,y){
     return [format(r?.[col.vertical]),format(r?.[col.speed],3),
       format(measurement(t,k)?.steps,0),k>=down&&r?format(.1*r[col.depth],1):'—',
+      r&&k>=stanceEnd&&y!=null?format(100*(y-r[col.hipY]),1):'—',
       format(t.peak),format(t.peak50),format(t.endSpeed,3),format(row(t,t.n)[col.steps],0),format(t.events.length,0)]
   }
   function draw(frame,force=false){
@@ -186,7 +204,7 @@ export function startBalanceLab(input,close){
     $('cursor').style.left=(100*(k-1)/(ticks-1))+'%'
     show($('time'),format(k/rate))
     for(const [i,t] of takes.entries()){
-      const values=data(t,row(t,k))
+      const values=data(t,row(t,k),stance[i])
       for(let j=0;j<labels.length;j++)show(labels[j][i],values[j])
     }
   }
@@ -279,6 +297,7 @@ export function startBalanceLab(input,close){
       if(!view)view=await createView($('stage'),session)
       if(closed){view.dispose();return}
       takes=pair
+      stance=pair.map(stanceHeight)
       view.prepare(takes)
       const top=traces($('curves'),takes,cases[request.scenario],request.mm)
       show($('scale'),'0–'+format(top,1)+' · dashed: 1')
@@ -306,7 +325,7 @@ export function startBalanceLab(input,close){
   }
   options('scenario',Object.entries(cases).map(([key,c])=>[key,c.label]),'back')
   options('strength',[0,40,70,90,110,130,160].map(x=>[x,x?x/10+' cm':'No shift']),90)
-  options('mass',[50,60,70,80,90,105].map(x=>[x,x+' kg']),70)
+  options('mass',[50,55,60,70,80,85,90,105].map(x=>[x,x+' kg']),70)
   function preset(pair){
     $('pair').value=pair
     $('scenario').value='back'

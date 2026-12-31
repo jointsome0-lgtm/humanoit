@@ -57,6 +57,27 @@ test('the moving support and a torso impulse do not leak into earlier samples',(
   }
 })
 
+test('moving support preserves the reference and counts landings across stance changes',()=>{
+  const fit=rig()
+  const reference=record({fit,scenario:'stand',mm:70},'before')
+  // A small blend from the stepping policy used to move even the comparison
+  // track by 6 mm here, while returning the same final success flag.
+  const frame=row(reference,275)
+  assert(Math.abs(frame[col.comZ]+.054024)<.0001)
+  assert(Math.abs(frame[col.left]-.52154)<.001)
+
+  const catchUp=record({fit,scenario:'back',mm:160},'after')
+  assert(catchUp.ok)
+  assert.equal(catchUp.events.length,2)
+  let contacts=0
+  for(let k=1;k<=ticks;k++){
+    const n=row(catchUp,k)[col.steps]
+    assert(n>=contacts)
+    contacts=n
+  }
+  assert.equal(contacts,2)
+})
+
 test('count a transfer only after unloading, clearance, travel and reloading',()=>{
   const read=stepReader()
   assert.equal(read(1,.5,0,0,0),null)

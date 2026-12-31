@@ -102,7 +102,8 @@
       <div class="line"><span>Force / weight · 8.3 ms</span><b></b><b></b></div>
       <div class="line"><span>Speed, m/s</span><b></b><b></b></div>
       <div class="line"><span>Steps</span><b></b><b></b></div>
-      <div class="line"><span>Hip drop, cm</span><b></b><b></b></div>
+      <div class="line"><span>Drop vs cue, cm</span><b></b><b></b></div>
+      <div class="line"><span>Drop vs stance, cm</span><b></b><b></b></div>
       <h2>Full run</h2>
       <div class="line"><span>Peak / weight · 720 Hz</span><b></b><b></b></div>
       <div class="line"><span>50 ms peak</span><b></b><b></b></div>
@@ -117,7 +118,8 @@
       <p>All values are simulated. Positive angles mean flexion at the hip and knee, or toes up at the ankle. The Muscles overlay shows activation in three muscle groups, not muscle outlines or EMG recordings.</p>
       <p>In Support, the blue line shows the height of the center of mass. The arrow starts at the center of pressure and shows the ground reaction force (45 cm per body weight). Fᵧ is its vertical component.</p>
       <p>A vertical force of 1 equals body weight. The chart shows the average for each 1/120 s frame. Peak force uses all 720 samples per second. The 50 ms peak is the highest rolling average over 50 ms.</p>
-      <p>Speed is how fast the center of mass moves. End speed is the maximum over the last 0.4 s. Hip drop is relative to hip height at the squat command. A negative value means the hips are higher. An early stop does not mean the body has settled.</p>
+      <p>Speed is how fast the center of mass moves. End speed is the maximum over the last 0.4 s. An early stop does not mean the body has settled.</p>
+      <p>Both drops measure hip height. The task uses the height at the squat cue (2.05 s). The other row uses the mean stance over the 0.2 s ending at 0.85 s. It stays blank for earlier pushes. A negative value means the hips are higher. The final label flags completed tasks more than 1.5 cm from that stance.</p>
       <p>For a step to count, foot load must fall below 1.5% of body weight and rise above 4%. The foot must clear the platform by at least 5 mm in two samples. Step distance is relative to the platform. ¹ The controller can count a brief touch as a landing even without a step.</p>
       <p>The push acts on the torso between the hips and shoulders. The arrow shows force direction, not the path of motion. Force in newtons is the average for this frame. Allow 0.4 s after the push to check whether the body has settled.</p>
       <p>Drag to rotate. Press A or B to switch versions, Space to play or pause, and ← or → to move one frame. Closing the lab leaves your project unchanged.</p>

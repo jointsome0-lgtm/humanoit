@@ -28,7 +28,7 @@ function readout(s){
     foot.lift=Infinity
     for(const p of l.pads)foot.lift=Math.min(foot.lift,Math.max(0,p.p[1]))
   }
-  s.steps=s.brain.steps
+  s.steps=s.brain.landings
   return s
 }
 

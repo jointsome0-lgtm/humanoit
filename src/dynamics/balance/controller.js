@@ -28,8 +28,8 @@ function stance(sim,baseline,coupled){
   // Distinguish moving support from momentum delivered to the body.
   // Closures are evaluated on the first tick, after all bindings exist.
   const moving=()=>ride()
-  balance(sim,()=>load.z>=-Math.max(.03,Math.abs(load.x)*.50))
-  forward(sim,moving,coupled?()=>load:null)
+  balance(sim,()=>load.z>=-Math.max(.03,Math.abs(load.x)*.50),!baseline)
+  forward(sim,moving,coupled?()=>load:null,baseline?null:()=>!recent())
   lateralStep(sim,moving)
   oblique(sim,moving)
   const ride=estimate(sim)

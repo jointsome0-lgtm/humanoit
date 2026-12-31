@@ -130,7 +130,7 @@ function strategy({s,tracker}) {
  const W=2*Math.max(1,Math.round(s.commandHz*period/36))
  const mx=new Float64Array(W*4+1),mz=mx.slice()
  mx.fill(brain.centerX);mz.fill(brain.centerZ)
- let at=0,sail=false,reserve=0
+ let at=0,sail=false,reserve=0,caught=false
  function span(x,z,h,tau){
    const n=mx.length,dt=W*h
    mx[at]=x;mz[at]=z
@@ -157,6 +157,7 @@ function strategy({s,tracker}) {
    vz=vz*decay+(1-decay)*(r.centerZ-z0)/h
    before(b,r,h)
    if(r.noStep||r.recovery||r.steps)return
+   if(caught){mx.fill(r.centerX);mz.fill(r.centerZ);caught=false}
    const persistent=span(r.centerX,r.centerZ,h,tau)
    // Extrapolated COM relative to the translating contact patch. The
    // nominal pressure origin is 47 mm ahead of the standing ankle.
@@ -183,6 +184,8 @@ function strategy({s,tracker}) {
  ext.after=(b,r,h,step)=>{
    if(sail)ordinary(b,r,h,step);else after(b,r,h,step)
    x0=r.centerX;z0=r.centerZ
+   // Travel of the feet during a catch is not travel of the ground.
+   if(r.steps)caught=true
    if(!sail)return
    // Ease the reserve back after touchdown over a pendulum time.
    if(r.steps&&!r.recovery&&reserve){
@@ -254,6 +257,7 @@ function balance(b,r) {
 // Reduce during unilateral support and intended motion. Compare vertical
 // travel over a pendulum time to the sole half width, not a test signal.
 const reflexLatency=.125
+
 const install=({s},sensitivity=.75,latency=reflexLatency,memory=.08,limit=.12)=>{
   if(s.operator||s.commandHz!==240)throw Error('Expected a single 240 Hz control loop')
   const rate=s.commandHz,period=s.substeps*120/rate,h=1/rate
@@ -457,6 +461,7 @@ function stepPlan(sim){
   let ax=r0.centerX,az=r0.centerZ,travel=0
   ext.after=(b,r,h,step)=>{
     after(b,r,h,step)
+    if(r.steps){ax=r.centerX;az=r.centerZ;travel=0}
     if(r.steps||r.noStep)return
     // Until the first landing, center follows *shared loaded* pad motion.
     // Fold back to the existing moving-base law if that path is sizeable.

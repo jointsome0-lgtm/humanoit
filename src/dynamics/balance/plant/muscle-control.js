@@ -16,7 +16,7 @@ export function stanceBrain(b){
   const knee={ahead:.040,limit:relaxed,brake:relaxed,weight:.18}
   const task={feet,knee,weights:[.58,.19,.58],
     tilt:vector(),fx:0,fz:0,load:0}
-  return {intent:{depth:0,rate:0},task,g:{tilt:.065},n:nerve(b),stage:'idle',steps:0,centerX:0,centerZ:0,recovery:null}
+  return {intent:{depth:0,rate:0},task,g:{tilt:.065},n:nerve(b),stage:'idle',steps:0,landings:0,centerX:0,centerZ:0,recovery:null}
 }
 
 function orient(leg,t){
@@ -192,7 +192,9 @@ function recover(b,s,h){
   if(f.normal<10)r.off=true
   const part=clamp((t-release)/step,0,1),w=1-part
   if(r.off&&part>.55&&(s.adjust?.touch ? s.adjust.touch(r) : f.normal>24)){
-    s.centerX=.5*(a[0]+d[0]);s.centerZ=.5*(a[2]+d[2]);s.steps++
+    s.centerX=.5*(a[0]+d[0]);s.centerZ=.5*(a[2]+d[2])
+    // A new stance restarts the step strategy, not the recorded landing count.
+    s.steps++;s.landings++
     s.recovery=null;return
   }
   pivot(f,leg,.5)
