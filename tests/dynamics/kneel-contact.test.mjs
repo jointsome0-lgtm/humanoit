@@ -66,6 +66,39 @@ test('contact starts at the opposing surface, not at a prescribed bend or weight
   assert.ok(give.lowerPeak>stiff.lowerPeak&&give.upperPeak<stiff.upperPeak)
 })
 
+test('keep the loaded strips close without letting them cross or changing the force',()=>{
+  for(const steps of [4,12])for(const braced of [false,true]){
+    const {contact,frame}=fold(.115,steps)
+    const load=contact(frame,1,false,braced).calf
+    assert.ok(load>0)
+    assert.equal(contact(frame,1,true,braced).calf,load)
+    const offset=3*(steps+1)**2
+    const center=1+3*(steps/2)*(steps+2)
+    const gap=frame.positions[center+offset]-frame.positions[center]
+    assert.ok(gap>=0&&gap<.001)
+    for(let i=1;i<offset;i+=3)assert.ok(frame.positions[i]<=frame.positions[i+offset])
+  }
+})
+
+test('a calf edge clears a thigh sample between its endpoints',()=>{
+  const steps=4,row=steps+1,offset=row*row
+  const {contact,frame}=fold(.115,steps)
+  const p=frame.positions
+  // Stagger the middle calf row and lower the opposing thigh ridge.
+  // Clearing all the vertices alone leaves the spanning edge inside it.
+  for(let i=steps/2;i<offset;i+=row){
+    p[3*i+2]+=.012
+    p[3*(offset+i)+1]-=.0075
+  }
+  contact(frame,1,true)
+  const a=3*(offset-1)/2,b=a+3,c=a+3*offset
+  const t=(p[c+2]-p[a+2])/(p[b+2]-p[a+2])
+  const gap=p[c+1]-((1-t)*p[a+1]+t*p[b+1])
+  assert.ok(t>0&&t<1)
+  assert.ok(gap>=0&&gap<.001)
+  assert.equal(contact(frame).depth,0)
+})
+
 test('both layers yield, bracing transfers deformation, and the rest fit stays untouched',()=>{
   const {contact,frame,rest}=fold(.115,12)
   const copy=structuredClone(rest),braced=structuredClone(frame)

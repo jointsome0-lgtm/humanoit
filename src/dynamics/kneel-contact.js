@@ -137,7 +137,68 @@ function reliefMask(upper,w,x,y,j,t){
   return (1-t)*row(j)+t*row(j+1)
 }
 
-function compress(p,vertices,sign,z,patch,seatMask,upper,w){
+// A triangle clipped to one row interval and the separator are affine:
+// minima occur at its corners or where an edge crosses a row boundary.
+function bindChords(faces,n){
+  // Index open boundaries as well as shared edges. Chain the
+  // neighbours of the smaller endpoint while building the list.
+  const edges=faces.map(side=>{
+    const head=new Uint32Array(n),prev=new Uint32Array(side.length)
+    const ids=new Uint32Array(side.length*2)
+    let count=0
+    for(let i=0;i<side.length;i++){
+      const u=side[i]/3,v=side[i%3===2?i-2:i+1]/3
+      const a=Math.min(u,v),b=Math.max(u,v)
+      let j=head[a]
+      while(j&&ids[2*j-1]!==b)j=prev[j-1]
+      if(j)continue
+      ids[2*count]=a;ids[2*count+1]=b
+      prev[count]=head[a];head[a]=count+1
+      count++
+    }
+    return ids.subarray(0,2*count)
+  })
+  // Zero: missing or unprojected corner. Negative: projected but
+  // fixed, so its neighbour alone must supply any missing clearance.
+  const room=new Float32Array(n),lift=new Float32Array(n),travel=new Float64Array(n),changed=[]
+  function finish(p,z,line,part,peak){
+    const dir=part?1:-1,list=edges[part]
+    for(let i=0;i<list.length;i+=2){
+      const a=list[i],b=list[i+1]
+      if(!room[a]||!room[b]||(room[a]<0&&room[b]<0))continue
+      const u=(z-p[3*a+2])/pitch-.5,v=(z-p[3*b+2])/pitch-.5
+      const lo=Math.floor(Math.min(u,v))+1,hi=Math.max(u,v)
+      if(lo>=hi)continue
+      const y=p[3*a+1],slope=(p[3*b+1]-y)/(v-u)
+      for(let j=lo;j<hi;j++){
+        if(!line[j])continue
+        const cut=dir*(line[j].y-y-(j-u)*slope)
+        if(cut<=0)continue
+        const t=(j-u)/(v-u)
+        const ra=Math.max(0,room[a]),rb=Math.max(0,room[b])
+        // Take the same fraction of each corner's remaining stroke.
+        // Maxima over incident edges respect every feasible request.
+        // Round outward when the skin is stored as Float32.
+        const scale=Math.min(1,(cut+1e-7)/((1-t)*ra+t*rb))
+        if(ra&&!lift[a])changed.push(a)
+        if(rb&&!lift[b])changed.push(b)
+        lift[a]=Math.max(lift[a],scale*ra)
+        lift[b]=Math.max(lift[b],scale*rb)
+      }
+    }
+    for(const i of changed){
+      p[3*i+1]+=dir*lift[i]
+      peak=Math.max(peak,travel[i]+lift[i])
+      lift[i]=0
+    }
+    changed.length=0
+    return peak
+  }
+  return {room,travel,finish}
+}
+
+function compress(p,vertices,sign,z,patch,seatMask,upper,w,length,chord){
+  chord?.room.fill(0)
   const line=sheet(patch.rows)
   const peak=[0,0]
   for(let part=0;part<2;part++){
@@ -154,12 +215,39 @@ function compress(p,vertices,sign,z,patch,seatMask,upper,w){
       const depth=a.depth+(b.depth-a.depth)*t
       const dx=sign*p[k]-x,dist=(p[k+1]-y)*direction
       const rear=a.rear+(b.rear-a.rear)*t
-      const activation=(a.edge+(b.edge-a.edge)*t)*(1-rear*fade((Math.abs(dx)-.043)/.04))
+      const side=fade((Math.abs(dx)-.043)/.04)
+      const activation=(a.edge+(b.edge-a.edge)*t)*(1-rear*side)
       const radius=Math.max(.0001,Math.min(.008,depth*.2))
-      // Rounded join at the sides, almost flat at the interface.
-      const dent=Math.max(0,-dist)+radius*Math.log1p(Math.exp(-Math.abs(dist)/radius))
-      const movement=Math.min(depth*2.4,dent+Math.min(.00045,depth)*fade(1-dist/.006))*activation
+      // A softplus has tails even under load, so two opposed skins
+      // can look separated. Keep it along the flanks and bony ends.
+      const s=(z-p[k+2])/length
+      // Same 43–83 mm flank as the heel relief. Blend out before
+      // the knee and heel; only the loaded middle needs a flatter join.
+      const core=chord?fade((s-.25)/.06)*fade((.88-s)/.06)*(1-side):0
+      const gap=fade(1-dist/.006),d=Math.abs(dist),press=Math.max(0,-dist)
+      let movement=0
+      if(core<1){
+        const dent=press+radius*Math.log1p(Math.exp(-d/radius))
+        movement=Math.min(depth*2.4,dent+Math.min(.00045,depth)*gap)*activation
+      }
+      if(core){
+        // Integral of smoothstep across [-r,r]: exact positive part
+        // outside the join. Allow a little clearance for chords
+        // across the sampled separator, not a full softplus tail.
+        const r=2*radius,q=Math.max(0,(r-d)/(2*r))
+        const flat=press+r*q*q*q*(2-q)
+        const tight=Math.min(depth*2.4,flat+Math.min(pitch/16,depth)*gap)*activation
+        movement+=core*(tight-movement)
+      }
       p[k+1]=Math.max(0,p[k+1]+direction*movement)
+      if(chord&&direction*(p[k+1]-y)>=0){
+        chord.room[k/3]=-1
+        const spare=core*core*Math.min(radius,depth*2.4*activation-movement,part?Infinity:p[k+1])
+        if(movement>0&&spare>0){
+          chord.travel[k/3]=movement
+          chord.room[k/3]=spare
+        }
+      }
       peak[part]=Math.max(peak[part],movement)
       const gain=a.spread[part]+(b.spread[part]-a.spread[part])*t
       // The distal cortex and the front of the thigh should not flare
@@ -167,6 +255,7 @@ function compress(p,vertices,sign,z,patch,seatMask,upper,w){
       const lateral=fade(1-Math.max(0,dist-.018)/(part?.149:.095))*(1-.65*rear)*(part?1.48:1.17)
       p[k]+=sign*lateral*gain*dx*fade(Math.abs(p[k])/.06)
     }
+    if(chord&&peak[part])peak[part]=chord.finish(p,z,line,part,peak[part])
   }
   patch.lowerPeak=peak[0];patch.upperPeak=peak[1]
 }
@@ -193,6 +282,7 @@ export function bindKneel(body,rest,side){
   const w=Math.ceil((Math.abs(rest.joints[hip])+length*.55)/pitch),h=Math.ceil(1.28*length/pitch)
   const lower=new Float32Array(w*h),upper=new Float32Array(w*h)
   const shin=new Float32Array(w*h),quad=new Float32Array(w*h)
+  let chord
   return function contact({positions:p,joints,seatMask},compliance=1,apply=false,braced=false,stiffness=1){
     const z=joints[knee+2]
     raster(p,faces[0],lower,true,w,h,sign,z,apply?shin:null)
@@ -206,7 +296,9 @@ export function bindKneel(body,rest,side){
         r.calf=blend*stretch(lower,shin,j,w,r.plane,-1)
         r.thigh=blend*stretch(upper,quad,j,w,r.plane,1)
       }
-      compress(p,vertices,sign,z,patch,seatMask,upper,w)
+      // No chord work for a force query or a guard-only grazing contact.
+      if(patch.depth)chord??=bindChords(faces,segments.length)
+      compress(p,vertices,sign,z,patch,seatMask,upper,w,length,patch.depth?chord:null)
     }
     return patch
   }
